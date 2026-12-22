@@ -39,7 +39,7 @@ jobs:
 
       # 6) Instala dependencias exactas del package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       # 7) Genera iconos/splash placeholder si no existen en assets/
       - name: Generate placeholder assets
