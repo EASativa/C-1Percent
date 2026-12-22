@@ -23,7 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       # 3) Java 17 (requerido por Gradle/AGP de RN 0.74)
       - uses: actions/setup-java@v4
@@ -39,7 +38,7 @@ jobs:
 
       # 6) Instala dependencias exactas del package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       # 7) Genera iconos/splash placeholder si no existen en assets/
       - name: Generate placeholder assets
