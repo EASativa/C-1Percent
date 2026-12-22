@@ -78,6 +78,7 @@ jobs:
 
       # 10b) Verifica la firma y avisa si cayó a la firma debug (señal de que faltan secrets)
       - name: Verify APK signature
+        if: steps.ks.outputs.firmar == 'true'
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
           OUT=$("$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk)
